@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insta Resume</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root {
+  --bg: #f6f1ea; --card: #fffdf9; --ink: #1d1814; --muted: #766b60; --line: #e4dacd;
+  --accent: #d9541a; --accent-ink: #fff; --code: #efe7dc; --danger: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110f; --card: #1e1a17; --ink: #f4ede4; --muted: #a39686; --line: #332c26;
+    --accent: #ff7a3d; --accent-ink: #1a0f08; --code: #2a241f; --danger: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 40px);
+}
+main { max-width: 640px; margin: 0 auto; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 14px; }
+h1 { font: 700 22px/1 ui-serif, Georgia, serif; letter-spacing: -.01em; margin: 0; }
+h1 span { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.ghost { color: var(--muted); font-size: 14px; padding: 8px 0 8px 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.urlrow { display: flex; gap: 8px; }
+input[type=url], input[type=password] {
+  flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0 0; }
+.opt small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.opt input { appearance: none; flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--line);
+  position: relative; transition: background .15s; margin: 2px 0 0; cursor: pointer; }
+.opt input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--card); transition: transform .15s; }
+.opt input:checked { background: var(--accent); }
+.opt input:checked::after { transform: translateX(18px); }
+.primary { width: 100%; margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--accent);
+  color: var(--accent-ink); font-weight: 650; }
+.primary:disabled { opacity: .5; }
+#status { display: flex; align-items: center; gap: 12px; }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent);
+  animation: r .8s linear infinite; flex: none; }
+@keyframes r { to { transform: rotate(360deg); } }
+.error { color: var(--danger); }
+.meta { color: var(--muted); font-size: 13px; margin: 2px 0 0; overflow-wrap: anywhere; }
+.rtitle { font-weight: 650; margin: 0; overflow-wrap: anywhere; }
+.sec { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.sechead { display: flex; align-items: center; justify-content: space-between; }
+.sechead h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.copy { color: var(--accent); font-size: 14px; font-weight: 600; padding: 6px 0 6px 12px; }
+.body { overflow-wrap: anywhere; }
+.body.plain { white-space: pre-wrap; }
+.md h3 { font-size: 16px; margin: 16px 0 4px; }
+.md p { margin: 6px 0; }
+.md ul, .md ol { margin: 6px 0; padding-left: 22px; }
+.md li { margin: 3px 0; }
+.md a { color: var(--accent); }
+.md code { background: var(--code); border-radius: 5px; padding: 1px 5px; font: 14px ui-monospace, Menlo, monospace; }
+.md pre { background: var(--code); border-radius: 10px; padding: 12px; overflow-x: auto; margin: 8px 0; }
+.md pre code { padding: 0; background: none; }
+.hist { list-style: none; margin: 0; padding: 0; }
+.hist li { border-top: 1px solid var(--line); }
+.hist li:first-child { border-top: 0; }
+.hist button { display: block; width: 100%; text-align: left; padding: 11px 0; }
+.hist .t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist .d { color: var(--muted); font-size: 13px; }
+.label { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+[hidden] { display: none !important; }
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 14px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Insta <span>Resume</span></h1>
+    <button class="ghost" id="logout" hidden>Trocar senha</button>
+  </header>
+
+  <section class="card" id="login" hidden>
+    <p class="label">Senha do app</p>
+    <form id="loginform" class="urlrow">
+      <input type="password" id="token" autocomplete="current-password" placeholder="A senha definida no servidor" required>
+      <button class="chip" type="submit">Entrar</button>
+    </form>
+    <p class="meta error" id="loginerr" hidden>Senha incorreta.</p>
+  </section>
+
+  <div id="appui" hidden>
+    <form class="card" id="form">
+      <div class="urlrow">
+        <input type="url" id="url" inputmode="url" placeholder="Link do vídeo" aria-label="Link do vídeo" required>
+        <button class="chip" type="button" id="paste">Colar</button>
+      </div>
+      <label class="opt">
+        <input type="checkbox" id="summary">
+        <span>Resumo<small>Pontos principais, passo a passo e links citados. Desligado, vem só a transcrição.</small></span>
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="frames">
+        <span>Ler a tela (frames)<small>Para vídeos que mostram código, links ou texto que não é falado. Mais lento e mais caro.</small></span>
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="auto">
+        <span>Começar sozinho ao compartilhar<small>Usa as opções acima sem perguntar.</small></span>
+      </label>
+      <button class="primary" id="go">Transcrever</button>
+    </form>
+
+    <section class="card" id="statuscard" hidden>
+      <div id="status"><div class="spin"></div><span id="stage"></span></div>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <div class="sechead">
+        <div style="min-width:0">
+          <p class="rtitle" id="rtitle"></p>
+          <p class="meta" id="rmeta"></p>
+        </div>
+      </div>
+      <button class="primary" id="copyall">Copiar tudo</button>
+      <div id="sections"></div>
+    </section>
+
+    <section class="card" id="histcard" hidden>
+      <p class="label">Anteriores</p>
+      <ul class="hist" id="hist"></ul>
+    </section>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+let current = null, pollTimer = null;
+
+// ---------- API ----------
+async function api(path, opts = {}) {
+  const res = await fetch("/api" + path, {
+    ...opts,
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + store.get("token", "") },
+  });
+  if (res.status === 401) { showLogin(true); throw new Error("Senha incorreta."); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || "Erro " + res.status);
+  return data;
+}
+
+// ---------- markdown simples (escapa tudo antes) ----------
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function inline(s) {
+  const codes = [];
+  s = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + codes[i] + "</code>");
+}
+function md(src) {
+  const out = []; let list = null, code = null;
+  const closeList = () => { if (list) { out.push("</" + list + ">"); list = null; } };
+  for (const line of src.split("\n")) {
+    if (line.trim().startsWith("```")) {
+      if (code === null) { closeList(); code = []; } else { out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); code = null; }
+      continue;
+    }
+    if (code !== null) { code.push(line); continue; }
+    let m;
+    if ((m = line.match(/^#{1,6}\s+(.*)/))) { closeList(); out.push("<h3>" + inline(m[1]) + "</h3>"); }
+    else if ((m = line.match(/^\s*[-*]\s+(.*)/))) { if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(m[1]) + "</li>"); }
+    else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(m[1]) + "</li>"); }
+    else if (!line.trim()) { closeList(); }
+    else { closeList(); out.push("<p>" + inline(line) + "</p>"); }
+  }
+  if (code !== null) out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>");
+  closeList();
+  return out.join("");
+}
+
+// ---------- copiar ----------
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast("Copiado");
+}
+
+// ---------- telas ----------
+function showLogin(wrong) {
+  $("login").hidden = false; $("appui").hidden = true; $("logout").hidden = true;
+  $("loginerr").hidden = !wrong;
+  clearTimeout(pollTimer);
+}
+function showApp(authRequired) {
+  $("login").hidden = true; $("appui").hidden = false; $("logout").hidden = !authRequired;
+}
+
+function section(title, text, asMarkdown) {
+  const sec = document.createElement("div"); sec.className = "sec";
+  const head = document.createElement("div"); head.className = "sechead";
+  const h = document.createElement("h2"); h.textContent = title;
+  const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copiar";
+  b.onclick = () => copy(text);
+  head.append(h, b);
+  const body = document.createElement("div");
+  if (asMarkdown) { body.className = "body md"; body.innerHTML = md(text); }
+  else { body.className = "body plain"; body.textContent = text; }
+  sec.append(head, body);
+  return sec;
+}
+
+function render(job) {
+  current = job;
+  const busy = job.status === "queued" || job.status === "running";
+  $("go").disabled = busy;
+  $("statuscard").hidden = job.status === "done";
+  $("result").hidden = job.status !== "done";
+  if (job.status === "error") {
+    $("status").innerHTML = ""; const s = document.createElement("span"); s.className = "error"; s.textContent = job.error;
+    $("status").append(s);
+  } else if (busy) {
+    $("status").innerHTML = '<div class="spin"></div><span id="stage"></span>';
+    $("stage").textContent = job.stage + "…";
+  } else {
+    const r = job.result;
+    $("rtitle").textContent = r.title;
+    const dur = r.duration ? Math.floor(r.duration / 60) + ":" + String(Math.floor(r.duration % 60)).padStart(2, "0") : "";
+    $("rmeta").textContent = [r.author, dur, r.frames_used ? r.frames_used + " frames lidos" : ""].filter(Boolean).join(" · ");
+    const box = $("sections"); box.innerHTML = "";
+    if (r.analysis) box.append(section(job.options.summary ? "Resumo" : "Na tela", r.analysis, true));
+    box.append(section("Transcrição", r.transcript || "(vídeo sem fala)", false));
+    if (r.caption) box.append(section("Legenda do post", r.caption, false));
+  }
+}
+
+async function poll(id) {
+  clearTimeout(pollTimer);
+  try {
+    const job = await api("/jobs/" + id);
+    render(job);
+    if (job.status === "queued" || job.status === "running") pollTimer = setTimeout(() => poll(id), 1500);
+    else loadHistory();
+  } catch (e) {
+    if (!$("appui").hidden) pollTimer = setTimeout(() => poll(id), 4000);  // rede oscilou; tenta de novo
+  }
+}
+
+async function start() {
+  const url = $("url").value.trim();
+  if (!url) return;
+  $("go").disabled = true;
+  try {
+    const job = await api("/jobs", {
+      method: "POST",
+      body: JSON.stringify({ url, summary: $("summary").checked, frames: $("frames").checked }),
+    });
+    render(job); poll(job.id);
+    $("statuscard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (e) {
+    $("go").disabled = false;
+    if (!$("appui").hidden) render({ status: "error", error: e.message });
+  }
+}
+
+async function loadHistory() {
+  try {
+    const jobs = await api("/jobs");
+    const ul = $("hist"); ul.innerHTML = "";
+    for (const j of jobs) {
+      const li = document.createElement("li"), b = document.createElement("button");
+      const t = document.createElement("span"); t.className = "t";
+      t.textContent = j.title || j.url;
+      const d = document.createElement("span"); d.className = "d";
+      const when = new Date(j.created * 1000).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      d.textContent = when + (j.status === "error" ? " · falhou" : j.status !== "done" ? " · processando" : "");
+      b.append(t, d);
+      b.onclick = () => { poll(j.id); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      li.append(b); ul.append(li);
+    }
+    $("histcard").hidden = jobs.length === 0;
+  } catch {}
+}
+
+// ---------- início ----------
+function sharedUrl() {
+  // O Android entrega o link em "text" ou "url" dependendo do app que compartilhou.
+  const p = new URLSearchParams(location.search);
+  const m = [p.get("url"), p.get("text"), p.get("title")].filter(Boolean).join(" ").match(/https?:\/\/[^\s]+/);
+  if (location.search) history.replaceState(null, "", "/");
+  return m ? m[0] : null;
+}
+
+for (const [id, def] of [["summary", "1"], ["frames", "0"], ["auto", "0"]]) {
+  $(id).checked = store.get("opt_" + id, def) === "1";
+  $(id).onchange = () => { store.set("opt_" + id, $(id).checked ? "1" : "0"); label(); };
+}
+function label() { $("go").textContent = $("summary").checked ? "Transcrever e resumir" : "Transcrever"; }
+label();
+
+$("form").onsubmit = (e) => { e.preventDefault(); start(); };
+$("copyall").onclick = () => current && copy(current.text);
+$("paste").onclick = async () => {
+  try { const m = (await navigator.clipboard.readText()).match(/https?:\/\/[^\s]+/); if (m) $("url").value = m[0]; else toast("Nenhum link copiado"); }
+  catch { toast("Cole manualmente no campo"); }
+};
+$("logout").onclick = () => { store.del("token"); showLogin(false); };
+$("loginform").onsubmit = async (e) => {
+  e.preventDefault();
+  store.set("token", $("token").value);
+  try { await api("/check"); $("token").value = ""; boot(); } catch {}
+};
+
+const shared = sharedUrl();
+async function boot() {
+  let cfg;
+  try { cfg = await (await fetch("/api/config")).json(); } catch { cfg = { auth_required: false }; }
+  if (cfg.auth_required) {
+    if (!store.get("token", "")) return showLogin(false);
+    try { await api("/check"); } catch { return; }
+  }
+  showApp(cfg.auth_required);
+  loadHistory();
+  if (shared) {
+    $("url").value = shared;
+    if ($("auto").checked) start();
+  }
+}
+boot();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+</script>
+</body>
+</html>
