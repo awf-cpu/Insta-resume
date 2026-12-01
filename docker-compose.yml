@@ -1,0 +1,9 @@
+services:
+  insta-resume:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8000}:8000"   # só local; o HTTPS vem do proxy reverso
+    volumes:
+      - ./data:/data
